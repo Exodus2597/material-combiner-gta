@@ -36,6 +36,8 @@ __bl_classes = [
     operators.gta_atlas.GTAAtlas,
     operators.export_rage.ExportCompactRage,
     operators.backfaces.CreateBackfaces,
+    operators.mesh_tools.SetGTAVertexColors,
+    operators.mesh_tools.GenerateMediumLowLODs,
     operators.import_glb.ImportTexturedGLB,
     operators.import_ovl.ImportTexturedOVL,
     operators.import_arma.ArmaModelEntry,

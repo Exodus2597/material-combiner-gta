@@ -10,6 +10,11 @@ The importer uses the highest-detail visual LOD and packs available PAA/PNG diff
 
 Supports Arma MLOD v257 and ODOL v73–75 on Windows x64. Model import is static: Arma rigging, animations, proxy references, collision LODs, procedural textures and complete game shaders are outside this workflow. Source PBOs and P3Ds are read only.
 
+## Misc. Tools — Vertex Colors and LODs
+
+- **Set GTA Vertex Colors** applies orange `#FF8000FF` to Color 1 and transparent black `#00000000` to Color 2 on selected mesh objects. For Sollumz models, it edits the displayed LOD. Run it on High before generating LODs to carry the colors into both new meshes.
+- **Generate Medium + Low LODs** works on selected Sollumz Drawable Model meshes. It builds Medium from High at a 0.6 Decimate ratio, then Low from Medium at 0.6. Blender asks before replacing existing Medium or Low slots.
+
 ## Misc. Tools — Create Backfaces
 
 1. In Object Mode, select the mesh objects to edit.

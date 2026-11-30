@@ -12,3 +12,5 @@ class MiscToolsPanel(bpy.types.Panel):
 
     def draw(self, context):
         self.layout.operator("smc.create_backfaces", text="Create Backfaces", icon="MOD_SOLIDIFY")
+        self.layout.operator("smc.set_gta_vertex_colors", icon="GROUP_VCOL")
+        self.layout.operator("smc.generate_medium_low_lods", icon="MOD_DECIM")

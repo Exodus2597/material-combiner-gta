@@ -21,6 +21,7 @@ Modified edition of [Shotariya's Material Combiner](https://github.com/Grim-es/m
 - Export smaller native **YDR, YDD and YFT** files with **Export Compact RAGE** for Legacy or Enhanced. Requires Sollumz with PyMateria.
 - Choose whether to keep vertex groups/rigging, set orange/black GTA vertex colors, and generate Medium/Low LODs with successive 0.6 Decimate ratios. All three toggles appear in the DDS save dialog and default off.
 - Add two-sided geometry during merging or separately through **Misc. Tools → Create Backfaces**, with an adjustable offset.
+- Set GTA vertex colors and generate Medium and Low Sollumz LODs from standalone buttons under **Misc. Tools**.
 - Validate unsupported inputs and restore scene state after failed imports or merges.
 
 The original PNG/PBR combining workflow remains available. See [added features and fixes](docs/FEATURES.md) and [changelog](CHANGELOG.md).
@@ -28,7 +29,7 @@ The original PNG/PBR combining workflow remains available. See [added features a
 ## Quick start
 
 1. Enable Sollumz and disable previous Material Combiner editions.
-2. Download [`material_combiner_gta_2_8_4.zip`](https://github.com/Exodus2597/material-combiner-gta/releases/download/v2.8.4/material_combiner_gta_2_8_4.zip). Install it through **Edit → Preferences → Add-ons → Install from Disk** and enable **Exodus' Material Combiner**. Restart Blender if an older version remains loaded.
+2. Download [`material_combiner_gta_2_8_5.zip`](https://github.com/Exodus2597/material-combiner-gta/releases/download/v2.8.5/material_combiner_gta_2_8_5.zip). Install it through **Edit → Preferences → Add-ons → Install from Disk** and enable **Exodus' Material Combiner**. Restart Blender if an older version remains loaded.
 3. Open **N → MatCombiner** and choose the import button for your file, or select existing mesh objects in Object Mode.
 4. Click **Merge Selected + DDS Atlas**, choose a lowercase DDS filename and select sizes, formats, UV layout and shader.
 5. Select the resulting Drawable or its mesh and use **Export Compact RAGE** in MatCombiner to write a native file. See [export options](docs/USAGE.md#export-compact-rage).

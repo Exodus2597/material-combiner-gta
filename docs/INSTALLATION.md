@@ -3,7 +3,7 @@
 Tested configuration: **Blender 5.2.1 LTS, Sollumz 2.9.0, Windows**. Other Blender/Sollumz combinations have not been validated for the GTA workflow.
 
 1. Install and enable [Sollumz](https://github.com/Sollumz/Sollumz).
-2. Download [`material_combiner_gta_2_8_4.zip`](https://github.com/Exodus2597/material-combiner-gta/releases/download/v2.8.4/material_combiner_gta_2_8_4.zip) from the [2.8.4 release](https://github.com/Exodus2597/material-combiner-gta/releases/tag/v2.8.4). Use this installation ZIP in Blender.
+2. Download [`material_combiner_gta_2_8_5.zip`](https://github.com/Exodus2597/material-combiner-gta/releases/download/v2.8.5/material_combiner_gta_2_8_5.zip) from the [2.8.5 release](https://github.com/Exodus2597/material-combiner-gta/releases/tag/v2.8.5). Use this installation ZIP in Blender.
 3. Disable any previous Material Combiner installation. Different editions share operator names and must not run together.
 4. Open **Edit → Preferences → Add-ons → menu → Install from Disk** in Blender.
 5. Select the ZIP without extracting it and enable **Exodus' Material Combiner**.

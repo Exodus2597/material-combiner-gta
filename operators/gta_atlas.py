@@ -191,10 +191,24 @@ def select_only(context, objects):
     context.view_layer.objects.active = objects[0] if objects else None
 
 
-def generate_lods(context, merged, meshes):
+def set_gta_vertex_colors(mesh):
+    for name, color in (("Color 1", (1.0, 128 / 255, 0.0, 1.0)), ("Color 2", (0.0, 0.0, 0.0, 0.0))):
+        attr = mesh.color_attributes.get(name)
+        if attr is not None and (attr.data_type != "BYTE_COLOR" or attr.domain != "CORNER"):
+            mesh.color_attributes.remove(attr)
+            attr = None
+        if attr is None:
+            if name in mesh.attributes:
+                raise ValueError(f"{mesh.name}: '{name}' is already used by a non-color attribute")
+            attr = mesh.color_attributes.new(name=name, type="BYTE_COLOR", domain="CORNER")
+        attr.data.foreach_set("color_srgb", np.tile(color, len(attr.data)).astype(np.float32))
+
+
+def generate_lods(context, model, source, meshes):
     """Decimate rest geometry successively, without evaluating the armature."""
-    source = merged.data
-    for label, lod in (("medium", merged.sz_lods.medium), ("low", merged.sz_lods.low)):
+    generated = []
+    name = source.name
+    for label in ("medium", "low"):
         mesh = source.copy()
         mesh.use_fake_user = False
         meshes.append(mesh)
@@ -202,27 +216,27 @@ def generate_lods(context, merged, meshes):
         context.collection.objects.link(temporary)
         try:
             # Mesh deform weights use these object-level group indices.
-            for group in merged.vertex_groups:
+            for group in model.vertex_groups:
                 if group.name not in temporary.vertex_groups:
                     temporary.vertex_groups.new(name=group.name)
-            if list(temporary.vertex_groups.keys()) != list(merged.vertex_groups.keys()):
+            if list(temporary.vertex_groups.keys()) != list(model.vertex_groups.keys()):
                 raise RuntimeError("Could not preserve vertex group indices for LOD generation")
-            select_only(context, [temporary])
             modifier = temporary.modifiers.new("Atlas LOD", "DECIMATE")
             modifier.ratio = 0.6
             modifier.use_collapse_triangulate = True
-            if bpy.ops.object.modifier_apply(modifier=modifier.name) != {"FINISHED"}:
-                raise RuntimeError(f"Could not generate {label} LOD")
+            with context.temp_override(object=temporary, active_object=temporary):
+                if bpy.ops.object.modifier_apply(modifier=modifier.name) != {"FINISHED"}:
+                    raise RuntimeError(f"Could not generate {label} LOD")
             if temporary.data != mesh:
                 meshes.append(temporary.data)
             if not temporary.data.polygons:
-                raise ValueError(f"Decimation removed every face from {label} LOD; disable Generate LODs")
-            temporary.data.name = merged.data.name + "_" + label
-            lod.mesh = temporary.data
+                raise ValueError(f"{model.name}: decimation removed every face from {label} LOD")
+            temporary.data.name = name + "_" + label
             source = temporary.data
+            generated.append(source)
         finally:
             bpy.data.objects.remove(temporary, do_unlink=True)
-            select_only(context, [merged])
+    return generated
 
 
 def add_backfaces(mesh, distance, matrix=None):
@@ -776,12 +790,7 @@ class GTAAtlas(bpy.types.Operator, ExportHelper):
             if not self.keep_vertex_groups:
                 merged.vertex_groups.clear()
             if self.set_vertex_colors:
-                for label, color in (("Color 1", (1.0, 128 / 255, 0.0, 1.0)),
-                                     ("Color 2", (0.0, 0.0, 0.0, 0.0))):
-                    attr = merged.data.color_attributes.get(label)
-                    if attr is None:
-                        attr = merged.data.color_attributes.new(name=label, type="BYTE_COLOR", domain="CORNER")
-                    attr.data.foreach_set("color_srgb", np.tile(color, len(attr.data)).astype(np.float32))
+                set_gta_vertex_colors(merged.data)
             merged.name = name + ".model"
             if rig:
                 mod = next(m for m in merged.modifiers if m.type == "ARMATURE")
@@ -810,7 +819,9 @@ class GTAAtlas(bpy.types.Operator, ExportHelper):
                 merged.name = name + ".model"
             merged.data.name = name + "_mesh"
             if self.generate_lods:
-                generate_lods(context, merged, meshes)
+                medium, low = generate_lods(context, merged, merged.data, meshes)
+                merged.sz_lods.medium.mesh = medium
+                merged.sz_lods.low.mesh = low
             if self.create_backfaces:
                 targets = [merged.data]
                 if self.generate_lods:

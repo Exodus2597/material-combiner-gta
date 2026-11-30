@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.8.5 — 2026-11-30
+
+- Add standalone **Set GTA Vertex Colors** and **Generate Medium + Low LODs** buttons under **Misc. Tools**.
+
 ## 2.8.4 — 2026-11-15
 
 - Allow **Export Compact RAGE** and **Merge Selected + DDS Atlas** to replace matching files. Failed multi-file replacements restore the previous outputs.
